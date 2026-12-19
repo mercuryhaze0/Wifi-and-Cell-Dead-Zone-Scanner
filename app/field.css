@@ -1,0 +1,12 @@
+/* The field view deliberately has independent state and no demo-data sidebar. */
+.field-page main { margin: 0 auto; max-width: 1320px; }
+.field-page header a { color: #197850; }
+.field-page .panel { margin-bottom: 20px; }
+.field-page input[type="file"] { max-width: 300px; }
+.field-page #field-plot { background: #f4f7f2; cursor: default; aspect-ratio: 1100 / 450; }
+.field-page button:disabled { opacity: 0.45; cursor: default; }
+.field-page .field-table { margin-top: 20px; }
+.field-page #field-message { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .field-page .controls { align-items: flex-start; flex-direction: column; }
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Campus Signal Lab</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#">◉ <span>SIGNAL<span class="light">LAB</span><small>CAMPUS NETWORK OBSERVATORY</small></span></a>
+      <div class="project-label">
+        WORKSPACE
+      </div>
+      <nav>
+        <a class="button" href="field.html">Measured Wi-Fi logs →</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="dot"></span> Field collector<small>Load the ESP8266 log, inspect Wi-Fi coverage, then add cellular measurements.</small>
+        <button id="theme-toggle" class="subtle" aria-pressed="false">◐ Dark mode</button>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <div class="breadcrumb">
+          Workspace <span>/</span> Field coverage
+        </div>
+        <span class="demo-badge">FIELD SURVEY</span>
+      </header>
+      <div class="heading">
+        <div>
+          <div class="eyebrow">
+            DUAL-NETWORK DEAD ZONE MAPPING
+          </div>
+          <h1 id="page-title">
+            Coverage explorer
+          </h1>
+          <p id="page-subtitle">
+            ESP8266 Wi-Fi measurements mapped onto the SRM campus image.
+          </p>
+        </div>
+        <button id="export-report" class="primary">
+          ↓ Export report
+        </button>
+      </div>
+      <div id="coverage-notice" class="notice">
+        FIELD WORKSPACE <span>Load a measured collector log to populate the Wi-Fi coverage layer over the supplied SRM campus image.</span>
+      </div>
+      <!-- Coverage summaries, satellite canvases and location editing -->
+      <section id="coverage" class="view">
+        <div id="stats" class="stats">
+        </div>
+        <div class="workspace">
+          <div class="map-panel">
+            <div class="panel-top">
+              <div>
+                <h2>
+                  Campus coverage
+                </h2>
+                <small id="map-caption">SRM campus · supplied satellite image · approximate image positions</small>
+              </div>
+              <div class="segmented">
+                <button data-layer="wifi" class="active">
+                  Wi-Fi
+                </button>
+                <button data-layer="cellular">
+                  Cellular
+                </button>
+                <button data-layer="both">
+                  Compare
+                </button>
+              </div>
+            </div>
+            <div class="map-tools">
+              <label id="session-control">
+                Network
+                <select id="network">
+                </select>
+              </label>
+              <label id="placement-control">
+                Session
+                <select id="session">
+                  <option value="baseline">
+                    Morning survey
+                  </option>
+                  <option value="afternoon">
+                    Afternoon survey
+                  </option>
+                </select>
+              </label>
+              <label>
+                <input id="show-heat" type="checkbox" checked> Heat surface
+              </label>
+              <label>
+                <input id="focus-location" type="checkbox"> Selected location only
+              </label>
+              <label>
+                <input id="place-mode" type="checkbox"> Place selected location
+              </label>
+              <label class="button">
+                ↑ Measured Wi-Fi log<input id="import-measured-coverage" type="file" accept=".jsonl,.log,.txt" hidden>
+              </label>
+              <button id="load-latest-measured">Load latest collector log</button>
+            </div>
+            <p id="measured-status" class="muted" hidden></p>
+            <div id="maps">
+            </div>
+            <div class="map-footer">
+              <div class="legend">
+                <i></i><span>Weak / dead</span><span>Moderate</span><span>Strong</span>
+              </div>
+              <small id="map-disclosure">User-supplied satellite image · load a measured Wi-Fi log to plot observations</small>
+            </div>
+            <div class="map-actions">
+              <label class="button">
+                ↑ Campus image<input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              </label>
+              <button id="clear-image">
+                Restore campus image
+              </button>
+              <button id="download-map">
+                ↓ Heatmap PNG
+              </button>
+              <span id="image-status">Loading supplied campus image…</span>
+            </div>
+          </div>
+          <aside class="location-panel">
+            <div class="panel-top">
+              <h2>
+                Survey locations
+              </h2>
+              <span id="location-count"></span>
+            </div>
+            <input id="search" class="search" placeholder="Search locations…" aria-label="Search locations">
+            <div id="locations">
+            </div>
+            <button id="add-location" class="wide">
+              + Add location
+            </button>
+            <div id="location-detail">
+            </div>
+          </aside>
+        </div>
+        <div class="bottom-grid">
+          <article class="panel">
+            <h2>
+              Coverage priorities
+            </h2>
+            <p class="muted">
+              Based on the selected measured Wi-Fi network.
+            </p>
+            <div id="priorities">
+            </div>
+          </article>
+          <article class="panel">
+            <h2>
+              How to read this map
+            </h2>
+            <p>
+              Each numbered pin represents one ESP8266 scan with a valid GPS fix. Select a pin for its Wi-Fi detail.
+            </p>
+            <p class="muted">
+              Colored areas are an interpolated Wi-Fi signal surface around recorded GPS positions. Cellular coverage will appear here after phone measurements are imported.
+            </p>
+          </article>
+        </div>
+      </section>
+      <footer>
+        Campus Signal Lab <span>Arjeet · Wi-Fi coverage mapping · ESP8266 field collector</span>
+      </footer>
+    </main>
+    <div id="toast" role="status">
+    </div>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

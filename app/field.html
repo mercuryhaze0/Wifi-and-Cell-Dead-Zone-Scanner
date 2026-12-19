@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Measured Wi-Fi · Campus Signal Lab</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="field.css">
+  </head>
+  <body class="field-page">
+    <main>
+      <header><a href="index.html">← Hypothetical demo</a><span class="demo-badge">HARDWARE DATA</span></header>
+      <div class="heading">
+        <div><div class="eyebrow">ESP8266 + GPS FIELD COLLECTOR</div>
+          <h1>Measured Wi-Fi readings</h1>
+          <p>Inspect your USB log. No demo readings are loaded here.</p>
+        </div>
+      </div>
+      <article class="panel">
+        <h2>Open a collector log</h2>
+        <p>Import the JSONL downloaded by <code>pipeline/capture_wifi.py</code>, or a saved Serial Monitor log.
+          Files stay in this browser session; reimport after a refresh.</p>
+        <div class="controls">
+          <label>Wi-Fi JSONL <input id="field-file" type="file" accept=".jsonl,.txt,.log"></label>
+          <label>AP / BSSID <select id="field-network"><option value="best">Best observed AP per scan</option></select></label>
+          <button id="field-export" class="primary" disabled>↓ GPS GeoJSON</button>
+        </div>
+        <p id="field-message" role="status">Waiting for your first hardware log.</p>
+      </article>
+      <div id="field-stats" class="stats"></div>
+      <article class="panel">
+        <h2>Measured GPS sample positions</h2>
+        <p>This coordinate plot uses actual logged latitude/longitude. Satellite overlay awaits geographic
+          calibration; the demo's image pins cannot establish GPS coordinates. Points are observations, not interpolated coverage.</p>
+        <canvas id="field-plot" width="1100" height="450" aria-label="Measured GPS point plot"></canvas>
+        <p class="muted">Green ≥ -65 dBm · yellow ≥ -75 · orange ≥ -85 · red &lt; -85.
+          Grey means the selected AP is absent from the retained top five, or no AP was detected.
+          An absent AP has no invented RSSI value.</p>
+      </article>
+      <article class="panel field-table">
+        <h2>Scan log</h2>
+        <div class="table-wrap">
+          <table><thead><tr><th>UTC / uptime</th><th>Position</th><th>Visible APs</th>
+            <th>Selected AP</th><th>RSSI</th><th>Mark</th></tr></thead><tbody id="field-rows"></tbody></table>
+        </div>
+      </article>
+      <footer>Wi-Fi hardware collector <span>Cellular adapter reserved for a later phase</span></footer>
+    </main>
+    <script type="module" src="field-view.js"></script>
+  </body>
+</html>
