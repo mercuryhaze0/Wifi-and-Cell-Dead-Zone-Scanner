@@ -2,6 +2,7 @@
 
 Campus Signal Lab is a low-cost IoT-based Wi-Fi coverage mapping system for campus network surveys. It combines ESP8266 Wi-Fi discovery, GPS-tagged field observations, local flash logging, and an interactive dashboard to visualize measured Wi-Fi coverage over a campus map.
 
+
 ## Project objective
 
 The project identifies Wi-Fi coverage variation and possible weak-signal locations across campus. The collector records nearby access points and signal levels during a walk, associates eligible scans with fresh GPS coordinates, and presents those observations as a controlled map overlay.
@@ -17,6 +18,10 @@ The project identifies Wi-Fi coverage variation and possible weak-signal locatio
 | Arduino IDE | Builds and uploads the collector firmware. |
 | Python pipeline | Captures serial records and exports CSV and GeoJSON for analysis. |
 | Local web dashboard | Displays GPS-tagged Wi-Fi observations and the coverage heat surface. |
+
+
+![Assembly](images/hardware.jpeg)
+
 
 ## Core features
 
