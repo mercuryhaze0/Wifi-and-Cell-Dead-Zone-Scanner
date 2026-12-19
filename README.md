@@ -20,9 +20,6 @@ The project identifies Wi-Fi coverage variation and possible weak-signal locatio
 | Local web dashboard | Displays GPS-tagged Wi-Fi observations and the coverage heat surface. |
 
 
-![Assembly](images/hardware.jpeg)
-
-
 ## Core features
 
 - Detects nearby 2.4 GHz Wi-Fi access points without associating to them.
